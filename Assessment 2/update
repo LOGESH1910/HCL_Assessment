@@ -1,0 +1,235 @@
+-- 26) A hospital maintains patient registration details in the patients table.
+-- During registration, the contact number of patient 1003 was entered incorrectly.
+-- The hospital has received the correct contact number and wants to update the record.
+
+-- TASK
+-- Write an SQL statement to update the contact number of patient 1003
+-- to 9876543212.
+
+-- INPUT FORMAT
+-- Assume the patients table is already created and the given records are already inserted.
+
+-- OUTPUT FORMAT
+-- The contact number of patient 1003 must be updated to 9876543212.
+
+-- query
+
+UPDATE patients
+SET contact_number = '9876543212'
+WHERE patient_id = 1003;
+
+-- 27) A company has reorganized its departments.
+-- Employees who were previously assigned to the Support department
+-- are now part of the Customer Success department.
+
+-- TASK
+-- Write an SQL statement to change the department from Support
+-- to Customer Success for all applicable employees.
+
+-- INPUT FORMAT
+-- Assume the employees table is already created and the given records are already inserted.
+
+-- OUTPUT FORMAT
+-- All employees whose department is currently Support must have
+-- their department updated to Customer Success.
+
+-- query
+
+UPDATE employees
+SET department = 'Customer Success'
+WHERE department = 'Support';
+
+-- 28) An electronics store has increased the price of all products
+-- belonging to the Laptop category by 8% because of an increase
+-- in supplier costs.
+
+-- TASK
+-- Write an SQL statement to increase the price by 8%
+-- for all products in the Laptop category.
+
+-- INPUT FORMAT
+-- Assume the products table is already created and the given records are already inserted.
+
+-- OUTPUT FORMAT
+-- The price of every product in the Laptop category
+-- must be increased by 8%.
+
+-- query
+
+UPDATE products
+SET price = price * 1.08
+WHERE category = 'Laptop';
+
+-- 29) An online shopping company maintains delivery information
+-- in the orders table.
+-- Due to a revised delivery policy, orders with a total amount
+-- between 1000.00 and 5000.00 will have a delivery charge of 75.00.
+-- Orders outside this range should not be modified.
+
+-- TASK
+-- Write an SQL statement to update the delivery_charge to 75.00
+-- for orders whose total_amount is between 1000.00 and 5000.00,
+-- including both boundary values.
+
+-- INPUT FORMAT
+-- Assume the orders table is already created and the given records are already inserted.
+
+-- OUTPUT FORMAT
+-- The delivery charge must be updated to 75.00 for all orders
+-- whose total amount is between 1000.00 and 5000.00.
+
+-- query
+
+UPDATE orders
+SET delivery_charge = 75.00
+WHERE total_amount BETWEEN 1000.00 AND 5000.00;
+
+-- 30) A retail company has introduced a Gold membership
+-- for customers who have spent at least 75000.00.
+-- Customers who meet this condition should be upgraded
+-- from Regular to Gold, and their discount percentage
+-- should be changed to 15.00.
+
+-- TASK
+-- Write an SQL statement to upgrade customers to Gold membership
+-- and set their discount to 15.00 when their total_spent
+-- is at least 75000.00.
+
+-- INPUT FORMAT
+-- Assume the customers table is already created and the given records are already inserted.
+
+-- OUTPUT FORMAT
+-- Customers whose total_spent is at least 75000.00 must have
+-- their membership updated to Gold and their discount updated to 15.00.
+
+-- query
+
+UPDATE customers
+SET membership = 'Gold',
+    discount = 15.00
+WHERE total_spent >= 75000.00;
+
+
+-- 31) A library maintains book records in the books table.
+-- Books belonging to the Programming and Database categories
+-- are being returned to the library and are now available for borrowing.
+
+-- TASK
+-- Write an SQL statement to update available_copies to 5
+-- for all books belonging to either the Programming
+-- or Database category.
+
+-- INPUT FORMAT
+-- Assume the books table is already created and the given records are already inserted.
+
+-- OUTPUT FORMAT
+-- The available_copies of every book in the Programming
+-- or Database category must be updated to 5.
+
+-- query
+
+UPDATE books
+SET available_copies = 5
+WHERE category IN ('Programming', 'Database');
+
+-- 32) A company is reviewing employee performance.
+-- Employees who have completed between 3 and 6 years of experience
+-- will receive a bonus equal to 10% of their current salary.
+
+-- TASK
+-- Write an SQL statement to calculate and update the bonus
+-- as 10% of the salary for employees whose experience is
+-- between 3 and 6 years, including both boundary values.
+
+-- INPUT FORMAT
+-- Assume the employees table is already created and the given records are already inserted.
+
+-- OUTPUT FORMAT
+-- The bonus must be updated to 10% of the salary for employees
+-- whose experience is between 3 and 6 years.
+
+-- query
+
+UPDATE employees
+SET bonus = salary * 0.10
+WHERE experience_years BETWEEN 3 AND 6;
+
+-- 33) An airline has postponed several flights because of bad weather.
+-- All flights scheduled from Chennai or Coimbatore
+-- with a current status of Scheduled must be changed to Delayed.
+
+-- TASK
+-- Write an SQL statement to change the status to Delayed
+-- for all flights whose source city is either Chennai or Coimbatore
+-- and whose current status is Scheduled.
+
+-- INPUT FORMAT
+-- Assume the flights table is already created and the given records are already inserted.
+
+-- OUTPUT FORMAT
+-- Only scheduled flights originating from Chennai or Coimbatore
+-- must have their status updated to Delayed.
+
+-- query
+
+UPDATE flights
+SET status = 'Delayed'
+WHERE source_city IN ('Chennai', 'Coimbatore')
+AND status = 'Scheduled';
+
+-- 34) A software company is promoting employees who have worked
+-- in the company for at least 5 years and currently hold
+-- the designation Software Engineer.
+-- Promoted employees should receive the designation
+-- Senior Software Engineer and a 12% salary increase.
+
+-- TASK
+-- Write an SQL statement to:
+-- • Change the designation to Senior Software Engineer.
+-- • Increase the salary by 12%.
+--
+-- Apply both changes only to employees whose current designation
+-- is Software Engineer and whose experience is at least 5 years.
+
+-- INPUT FORMAT
+-- Assume the employees table is already created and the given records are already inserted.
+
+-- OUTPUT FORMAT
+-- Only qualifying employees must have their designation updated
+-- to Senior Software Engineer and their salary increased by 12%.
+
+-- query
+
+UPDATE employees
+SET designation = 'Senior Software Engineer',
+    salary = salary * 1.12
+WHERE designation = 'Software Engineer'
+AND experience_years >= 5;
+
+
+-- 35) An online store is reviewing products that have very low inventory.
+-- Products belonging to the Electronics or Accessories categories
+-- with stock below 10 must be restocked.
+-- For every qualifying product, the stock must be increased
+-- by 20 units and the product status must be changed to In Stock.
+
+-- TASK
+-- Write an SQL statement to increase the stock_quantity by 20
+-- and change the status to In Stock for products that:
+-- • belong to either the Electronics or Accessories category, and
+-- • have a stock_quantity less than 10.
+
+-- INPUT FORMAT
+-- Assume the inventory table is already created and the given records are already inserted.
+
+-- OUTPUT FORMAT
+-- The stock quantity must increase by 20 and the status must
+-- become In Stock for every product satisfying both conditions.
+
+-- query
+
+UPDATE inventory
+SET stock_quantity = stock_quantity + 20,
+    status = 'In Stock'
+WHERE category IN ('Electronics', 'Accessories')
+AND stock_quantity < 10;

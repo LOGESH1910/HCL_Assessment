@@ -1,0 +1,259 @@
+-- 36) A company stores employee and department details
+-- in separate tables.
+-- Display each employee's name along with the department name.
+
+-- TASK
+-- Write an SQL statement using INNER JOIN to display
+-- the employee name and department name.
+
+-- INPUT FORMAT
+-- Assume the employees and departments tables are already
+-- created and the given records are inserted.
+
+-- OUTPUT FORMAT
+-- Display the employee name and department name.
+
+-- query
+
+SELECT e.employee_name, d.department_name
+FROM employees e
+INNER JOIN departments d
+ON e.department_id = d.department_id;
+
+-- 37) An online store wants to display all customers
+-- along with their order IDs.
+-- Customers who have not placed any order should also be displayed.
+
+-- TASK
+-- Write an SQL statement using LEFT JOIN to display
+-- every customer and their order ID.
+
+-- INPUT FORMAT
+-- Assume the customers and orders tables are already
+-- created and the given records are inserted.
+
+-- OUTPUT FORMAT
+-- Display the customer name and order ID.
+-- Display NULL when a customer has no order.
+
+-- query
+
+SELECT c.customer_name, o.order_id
+FROM customers c
+LEFT JOIN orders o
+ON c.customer_id = o.customer_id;
+
+-- 38) A company wants to know the number of employees
+-- working in each department.
+
+-- TASK
+-- Write an SQL statement using GROUP BY and COUNT()
+-- to find the number of employees in each department.
+
+-- INPUT FORMAT
+-- Assume the employees table is already created
+-- and the given records are inserted.
+
+-- OUTPUT FORMAT
+-- Display the department and the number of employees.
+
+-- query
+
+SELECT department, COUNT(*) AS employee_count
+FROM employees
+GROUP BY department;
+
+-- 39) A company wants to identify departments
+-- that have more than two employees.
+
+-- TASK
+-- Write an SQL statement using GROUP BY, COUNT()
+-- and HAVING to display departments having
+-- more than two employees.
+
+-- INPUT FORMAT
+-- Assume the employees table is already created
+-- and the given records are inserted.
+
+-- OUTPUT FORMAT
+-- Display the department and employee count.
+
+-- query
+
+SELECT department, COUNT(*) AS employee_count
+FROM employees
+GROUP BY department
+HAVING COUNT(*) > 2;
+
+-- 40) A store records every product sale separately.
+-- Find the total sales amount for each product.
+
+-- TASK
+-- Write an SQL statement using GROUP BY and SUM()
+-- to calculate the total sales amount for each product.
+
+-- INPUT FORMAT
+-- Assume the sales table is already created
+-- and the given records are inserted.
+
+-- OUTPUT FORMAT
+-- Display the product name and total sales amount
+-- with two decimal places.
+
+-- query
+
+SELECT product_name,
+       SUM(amount) AS total_sales
+FROM sales
+GROUP BY product_name;
+
+-- 41) A company wants to identify departments
+-- whose average employee salary is greater than ₹60,000.
+
+-- TASK
+-- Write an SQL statement using GROUP BY, AVG()
+-- and HAVING to display departments whose average
+-- salary is greater than ₹60,000.
+
+-- INPUT FORMAT
+-- Assume the employees table is already created
+-- and the given records are inserted.
+
+-- OUTPUT FORMAT
+-- Display the department and average salary
+-- with two decimal places.
+
+-- query
+
+SELECT department,
+       ROUND(AVG(salary), 2) AS average_salary
+FROM employees
+GROUP BY department
+HAVING AVG(salary) > 60000;
+
+-- 42) A company wants to display every department
+-- along with the employees assigned to it.
+-- Departments without employees should also be displayed.
+
+-- TASK
+-- Write an SQL statement using RIGHT JOIN
+-- to display every department and its employees.
+
+-- INPUT FORMAT
+-- Assume the employees and departments tables are already
+-- created and the given records are inserted.
+
+-- OUTPUT FORMAT
+-- Display the employee name and department name.
+-- Display NULL when a department has no employee.
+
+-- query
+
+SELECT e.employee_name, d.department_name
+FROM employees e
+RIGHT JOIN departments d
+ON e.department_id = d.department_id;
+
+-- 43) An online store wants to generate a customer
+-- order summary.
+-- Display every customer, the number of orders placed,
+-- and the total amount spent.
+-- Customers without orders must also be included.
+
+-- TASK
+-- Write an SQL statement using LEFT JOIN, GROUP BY,
+-- COUNT() and SUM() to display every customer's
+-- order count and total spending.
+
+-- INPUT FORMAT
+-- Assume the customers and orders tables are already
+-- created and the given records are inserted.
+
+-- OUTPUT FORMAT
+-- Display the customer name, order count and total
+-- spending with two decimal places.
+
+-- query
+
+SELECT c.customer_name,
+       COUNT(o.order_id) AS order_count,
+       CAST(COALESCE(SUM(o.amount), 0) AS DECIMAL(10, 2))
+       AS total_spending
+FROM customers c
+LEFT JOIN orders o
+ON c.customer_id = o.customer_id
+GROUP BY c.customer_id, c.customer_name;
+
+-- 44) A company wants to calculate the total sales
+-- generated by employees in each department.
+-- Display only departments whose total sales
+-- exceed ₹50,000.
+
+-- TASK
+-- Write an SQL statement using INNER JOIN, GROUP BY,
+-- SUM() and HAVING to display departments whose
+-- total sales exceed ₹50,000.
+
+-- INPUT FORMAT
+-- Assume the employees, departments and sales tables
+-- are already created and the given records are inserted.
+
+-- OUTPUT FORMAT
+-- Display the department name and total sales amount
+-- with two decimal places.
+
+-- query
+
+SELECT d.department_name,
+       CAST(SUM(s.amount) AS DECIMAL(10, 2)) AS total_sales
+FROM employees e
+INNER JOIN departments d
+ON e.department_id = d.department_id
+INNER JOIN sales s
+ON e.employee_id = s.employee_id
+GROUP BY d.department_id, d.department_name
+HAVING SUM(s.amount) > 50000;
+
+
+-- 45) A company maintains customer and order records
+-- in separate tables.
+-- Some customers may not have placed orders,
+-- while some orders may refer to customers who are
+-- not present in the customer table.
+-- Display all customers and all orders,
+-- including unmatched records.
+
+-- TASK
+-- Write an SQL statement to implement a FULL JOIN
+-- equivalent in MySQL and display all customers
+-- and all orders, including unmatched records.
+
+-- INPUT FORMAT
+-- Assume the customers and orders tables are already
+-- created and the given records are inserted.
+
+-- OUTPUT FORMAT
+-- Display the customer ID, customer name, order ID
+-- and order amount.
+-- Display NULL for the missing side of an unmatched record.
+
+-- query
+
+SELECT c.customer_id,
+       c.customer_name,
+       o.order_id,
+       o.amount
+FROM customers c
+LEFT JOIN orders o
+ON c.customer_id = o.customer_id
+
+UNION ALL
+
+SELECT c.customer_id,
+       c.customer_name,
+       o.order_id,
+       o.amount
+FROM orders o
+LEFT JOIN customers c
+ON o.customer_id = c.customer_id
+WHERE c.customer_id IS NULL;
